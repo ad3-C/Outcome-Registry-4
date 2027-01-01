@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outcome Registry | International Standard Professional Network</title>
+<meta name="description" content="International standard outcome registry with unique IDs. Professional network for IP protection, copyright, and clinical outcomes.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #f3f2ef; color: #000000e6; line-height: 1.5; scroll-behavior: smooth; }
+
+/* ============ TOP NAVBAR ============ */
+.top-nav { background: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+.nav-container { max-width: 1128px; margin: 0 auto; display: flex; align-items: center; padding: 0 16px; height: 52px; gap: 8px; }
+.nav-logo { font-size: 1.6rem; font-weight: 800; color: #2c3e50; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.nav-logo-icon { background: linear-gradient(135deg, #f39c12, #e67e22); color: white; width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.nav-search { flex: 1; max-width: 280px; position: relative; }
+.nav-search input { width: 100%; padding: 8px 16px 8px 36px; background: #eef3f8; border: 1px solid transparent; border-radius: 4px; font-size: 0.9rem; transition: all 0.2s; }
+.nav-search input:focus { background: white; border-color: #0a66c2; outline: none; }
+.nav-search::before { content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+.nav-menu { display: flex; gap: 4px; margin-left: auto; }
+.nav-item { display: flex; flex-direction: column; align-items: center; padding: 0 12px; height: 52px; justify-content: center; cursor: pointer; color: #666; font-size: 0.75rem; position: relative; transition: color 0.2s; text-decoration: none; }
+.nav-item:hover { color: #000; }
+.nav-item.active { color: #000; border-bottom: 2px solid #f39c12; }
+.nav-item .nav-icon { font-size: 1.4rem; margin-bottom: 2px; }
+.nav-item .badge { position: absolute; top: 6px; right: 8px; background: #cc1016; color: white; font-size: 0.65rem; padding: 1px 5px; border-radius: 10px; font-weight: 700; }
+.nav-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+
+/* ============ SOCIAL BAR ============ */
+.social-bar { background: linear-gradient(135deg, #2c3e50, #3498db); padding: 12px 0; }
+.social-container { max-width: 1128px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.social-label { color: white; font-size: 0.9rem; font-weight: 600; }
+.social-icons { display: flex; gap: 8px; flex-wrap: wrap; }
+.social-icon-link { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s; font-size: 1.1rem; border: 1px solid rgba(255,255,255,0.2); }
+.social-icon-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.social-icon-link.x:hover { background: #000; }
+.social-icon-link.linkedin:hover { background: #0077b5; }
+.social-icon-link.facebook:hover { background: #1877f2; }
+.social-icon-link.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-icon-link.threads:hover { background: #000; }
+.social-icon-link.youtube:hover { background: #ff0000; }
+.social-icon-link.whatsapp:hover { background: #25D366; }
+.social-icon-link.telegram:hover { background: #0088cc; }
+
+/* ============ HERO SECTION ============ */
+.hero { background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #3498db 100%); color: white; padding: 60px 16px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>'); opacity: 0.5; }
+.hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 16px; font-weight: 800; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+.hero p { font-size: 1.15rem; margin-bottom: 24px; opacity: 0.95; line-height: 1.7; }
+.hero-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.hero-badge { background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 6px; }
+.hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat-number { font-size: 2.2rem; font-weight: 800; display: block; }
+.hero-stat-label { font-size: 0.85rem; opacity: 0.9; }
+
+/* ============ MAIN LAYOUT ============ */
+.main-container { max-width: 1128px; margin: 24px auto; display: grid; grid-template-columns: 225px 1fr 300px; gap: 24px; padding: 0 16px; }
+
+/* ============ LEFT SIDEBAR ============ */
+.sidebar-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); margin-bottom: 8px; }
+.profile-card { text-align: center; }
+.profile-cover { height: 58px; background: linear-gradient(135deg, #2c3e50, #3498db); }
+.profile-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; margin: -36px auto 12px; border: 3px solid white; }
+.profile-name { font-size: 1rem; font-weight: 700; }
+.profile-title { font-size: 0.75rem; color: #666; padding: 4px 16px 16px; }
+.profile-stats { border-top: 1px solid #eee; padding: 12px 16px; }
+.profile-stat { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.75rem; color: #666; cursor: pointer; }
+.profile-stat:hover { background: #f5f5f5; }
+.profile-stat span:last-child { color: #0a66c2; font-weight: 700; }
+
+.quick-links { padding: 12px 0; }
+.quick-link { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 0.8rem; color: #666; cursor: pointer; transition: background 0.2s; }
+.quick-link:hover { background: #f5f5f5; color: #000; }
+
+/* ============ CENTER FEED ============ */
+.create-post { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); margin-bottom: 8px; }
+.create-post-top { display: flex; gap: 8px; align-items: center; }
+.create-post-input { flex: 1; padding: 12px 16px; border: 1px solid #ccc; border-radius: 30px; font-size: 0.9rem; cursor: pointer; background: white; text-align: left; transition: all 0.2s; }
+.create-post-input:hover { background: #f5f5f5; }
+.create-post-actions { display: flex; justify-content: space-around; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+.post-action { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #666; transition: background 0.2s; }
+.post-action:hover { background: #f5f5f5; }
+
+.sort-bar { background: white; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+.sort-bar hr { flex: 1; margin: 0 12px; border: none; border-top: 1px solid #ccc; }
+.sort-bar span { font-size: 0.8rem; color: #666; }
+
+/* ============ POST CARD ============ */
+.post-card { background: white; border-radius: 8px; padding: 16px; margin-bottom: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); transition: all 0.3s; }
+.post-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.post-header { display: flex; gap: 8px; margin-bottom: 12px; }
+.post-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+.post-meta { flex: 1; }
+.post-author { font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.verified-badge { background: #0a66c2; color: white; font-size: 0.65rem; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+.intl-badge { background: #25D366; color: white; font-size: 0.65rem; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+.post-role { font-size: 0.75rem; color: #666; }
+.post-time { font-size: 0.75rem; color: #666; }
+.post-content { font-size: 0.9rem; margin-bottom: 12px; line-height: 1.6; }
+.post-tag { display: inline-block; background: #e8f4fd; color: #0a66c2; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-right: 6px; margin-bottom: 6px; }
+.post-outcome-box { background: linear-gradient(135deg, #f8f9fa, #ffffff); border: 2px solid #f39c12; border-radius: 8px; padding: 16px; margin: 12px 0; position: relative; }
+.outcome-stamp { position: absolute; top: 8px; right: 8px; background: rgba(37, 211, 102, 0.1); color: #25D366; padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; }
+.outcome-id { font-family: 'Courier New', monospace; font-size: 0.75rem; color: #666; margin-bottom: 8px; }
+.outcome-title { font-weight: 700; font-size: 1rem; color: #2c3e50; margin-bottom: 8px; }
+.outcome-desc { font-size: 0.85rem; color: #555; line-height: 1.6; }
+.post-stats { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.75rem; color: #666; border-bottom: 1px solid #eee; }
+.post-actions { display: flex; justify-content: space-around; padding-top: 4px; }
+.post-btn { display: flex; align-items: center; gap: 6px; padding: 10px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #666; transition: background 0.2s; flex: 1; justify-content: center; }
+.post-btn:hover { background: #f5f5f5; }
+.post-btn.liked { color: #0a66c2; }
+
+/* ============ RIGHT SIDEBAR ============ */
+.news-card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); margin-bottom: 8px; }
+.news-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.news-header h3 { font-size: 1rem; font-weight: 700; }
+.news-item { display: flex; gap: 8px; padding: 8px 0; cursor: pointer; }
+.news-item:hover { background: #f5f5f5; }
+.news-dot { width: 8px; height: 8px; border-radius: 50%; background: #f39c12; margin-top: 6px; flex-shrink: 0; }
+.news-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+.news-meta { font-size: 0.7rem; color: #666; }
+
+.ad-card { background: white; border-radius: 8px; padding: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); margin-bottom: 8px; text-align: center; }
+.ad-card h4 { font-size: 0.9rem; margin-bottom: 8px; color: #2c3e50; }
+.ad-card p { font-size: 0.8rem; color: #666; margin-bottom: 12px; }
+.ad-btn { background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; }
+.ad-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3); }
+
+/* ============ REAL OUTCOMES SHOWCASE ============ */
+.outcomes-section { max-width: 1128px; margin: 40px auto; padding: 0 16px; }
+.outcomes-header { background: white; border-radius: 8px; padding: 32px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); margin-bottom: 24px; text-align: center; }
+.outcomes-header h2 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 8px; }
+.outcomes-header p { color: #666; font-size: 1rem; }
+.outcomes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.outcome-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); transition: all 0.3s; border-left: 4px solid #f39c12; }
+.outcome-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.outcome-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+.outcome-card-id { font-family: 'Courier New', monospace; font-size: 0.8rem; color: #666; background: #f8f9fa; padding: 4px 10px; border-radius: 6px; }
+.outcome-card-status { background: rgba(37, 211, 102, 0.1); color: #25D366; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+.outcome-card h3 { font-size: 1.1rem; color: #2c3e50; margin-bottom: 12px; }
+.outcome-card p { font-size: 0.9rem; color: #666; line-height: 1.6; margin-bottom: 16px; }
+.outcome-card-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #999; }
+.outcome-card-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* ============ AI ASSISTANT ============ */
+.ai-fab { position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; cursor: pointer; box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4); z-index: 999; border: none; transition: all 0.3s; }
+.ai-fab:hover { transform: scale(1.1); }
+.ai-fab.active { transform: scale(0); pointer-events: none; }
+
+.ai-chat { position: fixed; bottom: 24px; right: 24px; width: 380px; max-width: calc(100vw - 32px); height: 560px; max-height: calc(100vh - 48px); background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 999; display: none; flex-direction: column; overflow: hidden; }
+.ai-chat.active { display: flex; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.ai-header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 16px; display: flex; align-items: center; gap: 12px; }
+.ai-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.ai-info { flex: 1; }
+.ai-name { font-weight: 700; font-size: 0.95rem; }
+.ai-status { font-size: 0.75rem; opacity: 0.9; display: flex; align-items: center; gap: 4px; }
+.ai-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #25D366; }
+.ai-close { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
+
+.ai-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f5f5f5; display: flex; flex-direction: column; gap: 12px; }
+.ai-message { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.88rem; line-height: 1.5; }
+.ai-message.bot { background: white; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.ai-message.user { background: linear-gradient(135deg, #0a66c2, #004182); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.ai-quick-actions { padding: 8px 16px; background: white; border-top: 1px solid #eee; display: flex; gap: 6px; flex-wrap: wrap; }
+.ai-quick-btn { background: #e8f4fd; color: #0a66c2; border: none; padding: 6px 12px; border-radius: 16px; font-size: 0.75rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+.ai-quick-btn:hover { background: #0a66c2; color: white; }
+
+.ai-input-area { padding: 12px 16px; background: white; border-top: 1px solid #eee; display: flex; gap: 8px; }
+.ai-input { flex: 1; padding: 10px 14px; border: 1px solid #ddd; border-radius: 20px; font-size: 0.88rem; outline: none; }
+.ai-input:focus { border-color: #0a66c2; }
+.ai-send { background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+
+/* ============ FOOTER ============ */
+.footer { background: #1a252f; color: white; padding: 40px 16px 20px; margin-top: 40px; }
+.footer-container { max-width: 1128px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+.footer-col h4 { font-size: 1rem; margin-bottom: 12px; color: #f39c12; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; }
+.footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.footer-col ul li a:hover { color: #f39c12; }
+.footer-social { display: flex; gap: 10px; margin-top: 12px; }
+.footer-social a { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s; }
+.footer-social a:hover { background: #f39c12; transform: translateY(-2px); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .main-container { grid-template-columns: 1fr; }
+  .sidebar-card:not(.profile-card), .news-card:nth-child(n+2), .ad-card { display: none; }
+  .nav-search { display: none; }
+  .nav-item span:not(.nav-icon):not(.badge) { display: none; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; }
+  .hero-stats { gap: 20px; }
+  .hero-stat-number { font-size: 1.6rem; }
+  .ai-chat { width: calc(100vw - 16px); right: 8px; bottom: 8px; height: calc(100vh - 80px); }
+  .outcomes-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAVBAR ============ -->
+<nav class="top-nav">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">📜</div>
+      <span>Outcome<span style="color:#f39c12;">Registry</span></span>
+    </a>
+    <div class="nav-search">
+      <input type="text" placeholder="Search outcomes, people, IP...">
+    </div>
+    <div class="nav-menu">
+      <a href="#" class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></a>
+      <a href="#outcomes" class="nav-item"><span class="nav-icon">📊</span><span>Outcomes</span></a>
+      <a href="#" class="nav-item"><span class="nav-icon">👥</span><span>Network</span><span class="badge">12</span></a>
+      <a href="#" class="nav-item"><span class="nav-icon">💼</span><span>Registry</span></a>
+      <a href="#" class="nav-item"><span class="nav-icon">🔔</span><span>Alerts</span><span class="badge">3</span></a>
+      <a href="#" class="nav-item"><div class="nav-avatar">DR</div></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ SOCIAL BAR ============ -->
+<div class="social-bar">
+  <div class="social-container">
+    <div class="social-label">🌐 Connect with us:</div>
+    <div class="social-icons">
+      <a href="https://x.com/yourhandle" target="_blank" rel="noopener" class="social-icon-link x" title="X (Twitter)">𝕏</a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="social-icon-link linkedin" title="LinkedIn">in</a>
+      <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" class="social-icon-link facebook" title="Facebook">f</a>
+      <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" class="social-icon-link instagram" title="Instagram">📷</a>
+      <a href="https://threads.net/@yourhandle" target="_blank" rel="noopener" class="social-icon-link threads" title="Threads">@</a>
+      <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener" class="social-icon-link youtube" title="YouTube">▶</a>
+      <a href="https://wa.me/919460478368" target="_blank" rel="noopener" class="social-icon-link whatsapp" title="WhatsApp">💬</a>
+      <a href="https://t.me/yourchannel" target="_blank" rel="noopener" class="social-icon-link telegram" title="Telegram">✈</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>📜 International Standard Outcome Registry</h1>
+    <p>Protect your intellectual property, clinical outcomes, and research with globally recognized unique IDs. Join 500+ professionals trusting our platform.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">🌍 International Standards</div>
+      <div class="hero-badge">🔒 Secure & Verified</div>
+      <div class="hero-badge">⚖️ Legal Protection</div>
+      <div class="hero-badge">🤖 AI-Powered</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-number">500+</span>
+        <span class="hero-stat-label">Professionals</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">1,200+</span>
+        <span class="hero-stat-label">Outcomes Registered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">98%</span>
+        <span class="hero-stat-label">Satisfaction</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">24h</span>
+        <span class="hero-stat-label">Avg. Processing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<div class="main-container">
+
+  <!-- LEFT SIDEBAR -->
+  <aside>
+    <div class="sidebar-card profile-card">
+      <div class="profile-cover"></div>
+      <div class="profile-avatar">DR</div>
+      <div class="profile-name">Dr. [Your Name]</div>
+      <div class="profile-title">Neuro Physiotherapy Specialist | IP Registry Owner</div>
+      <div class="profile-stats">
+        <div class="profile-stat"><span>Registry Views</span><span>1,247</span></div>
+        <div class="profile-stat"><span>Outcome Posts</span><span>48</span></div>
+        <div class="profile-stat"><span>Connections</span><span>326</span></div>
+      </div>
+    </div>
+    
+    <div class="sidebar-card">
+      <div class="quick-links">
+        <div class="quick-link">📋 My Registrations</div>
+        <div class="quick-link">⚖️ IP Portfolio</div>
+        <div class="quick-link">©️ Copyrights</div>
+        <div class="quick-link">📊 Analytics</div>
+        <div class="quick-link">🎓 Mentorship</div>
+        <div class="quick-link">🤖 AI Assistant</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER FEED -->
+  <main>
+    <div class="create-post">
+      <div class="create-post-top">
+        <div class="post-avatar" style="width:48px;height:48px;font-size:1.1rem;">DR</div>
+        <button class="create-post-input">Start a post, outcome, or IP registration...</button>
+      </div>
+      <div class="create-post-actions">
+        <div class="post-action">📊 Outcome</div>
+        <div class="post-action">📸 Media</div>
+        <div class="post-action">📅 Event</div>
+        <div class="post-action">📝 Article</div>
+      </div>
+    </div>
+
+    <div class="sort-bar">
+      <hr>
+      <span>Sort by: <strong>Top ▾</strong></span>
+    </div>
+
+    <!-- POST 1 -->
+    <article class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">DR</div>
+        <div class="post-meta">
+          <div class="post-author">
+            Dr. [Your Name] 
+            <span class="verified-badge">✓ Verified</span>
+            <span class="intl-badge">🌍 International</span>
+          </div>
+          <div class="post-role">Neuro Physiotherapy Specialist | Registry Owner</div>
+          <div class="post-time">2h • 🌐</div>
+        </div>
+      </div>
+      <div class="post-content">
+        🎉 <strong>New Outcome Registered!</strong> Successfully documented a breakthrough clinical protocol for stroke rehabilitation using Physiotherapy Functional Medicine. This outcome is now legally protected under IP Act and Copyright with international standard ID.
+        <div style="margin-top:8px;">
+          <span class="post-tag">#NeuroPhysio</span>
+          <span class="post-tag">#OutcomeRegistry</span>
+          <span class="post-tag">#IPProtection</span>
+          <span class="post-tag">#International</span>
+        </div>
+      </div>
+      <div class="post-outcome-box">
+        <div class="outcome-stamp">✓ OFFICIALLY REGISTERED</div>
+        <div class="outcome-id">ID: OR-2026-00147</div>
+        <div class="outcome-title">Neuro Functional Protocol v2.1 — Stroke Rehabilitation</div>
+        <div class="outcome-desc">Evidence-based protocol combining NDT, PNF, and AI-assisted monitoring for accelerated post-stroke motor recovery. Registered under IP Act & Copyright Act 1957 with international standard unique identifier.</div>
+      </div>
+      <div class="post-stats">
+        <span>👍❤️🎉 248 reactions</span>
+        <span>42 comments • 18 shares</span>
+      </div>
+      <div class="post-actions">
+        <div class="post-btn">👍 Like</div>
+        <div class="post-btn">💬 Comment</div>
+        <div class="post-btn">🔄 Share</div>
+        <div class="post-btn">📤 Send</div>
+      </div>
+    </article>
+
+    <!-- POST 2 -->
+    <article class="post-card">
+      <div class="post-header">
+        <div class="post-avatar" style="background:linear-gradient(135deg,#3498db,#2c3e50);">PS</div>
+        <div class="post-meta">
+          <div class="post-author">
+            Dr. Priya Sharma 
+            <span class="verified-badge">✓ Verified</span>
+          </div>
+          <div class="post-role">PhD Scholar | Neuro Researcher</div>
+          <div class="post-time">5h • 🌐</div>
+        </div>
+      </div>
+      <div class="post-content">
+        Grateful to have my thesis on "AI-Assisted Neuroplasticity Mapping" officially registered through Outcome Registry! 🎓 The international standard ID makes my work globally recognizable.
+        <div style="margin-top:8px;">
+          <span class="post-tag">#Research</span>
+          <span class="post-tag">#PhDLife</span>
+          <span class="post-tag">#Copyright</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <span>👍❤️ 156 reactions</span>
+        <span>28 comments • 9 shares</span>
+      </div>
+      <div class="post-actions">
+        <div class="post-btn">👍 Like</div>
+        <div class="post-btn">💬 Comment</div>
+        <div class="post-btn">🔄 Share</div>
+        <div class="post-btn">📤 Send</div>
+      </div>
+    </article>
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside>
+    <div class="news-card">
+      <div class="news-header">
+        <h3>Outcome Registry News</h3>
+      </div>
+      <div class="news-item">
+        <div class="news-dot"></div>
+        <div>
+          <div class="news-title">AI-Powered Verification Now Live</div>
+          <div class="news-meta">1,247 readers • 2d ago</div>
+        </div>
+      </div>
+      <div class="news-item">
+        <div class="news-dot"></div>
+        <div>
+          <div class="news-title">New IP Act Guidelines Released</div>
+          <div class="news-meta">892 readers • 3d ago</div>
+        </div>
+      </div>
+      <div class="news-item">
+        <div class="news-dot"></div>
+        <div>
+          <div class="news-title">DPDP Compliance Update 2026</div>
+          <div class="news-meta">2,103 readers • 5d ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <h4>🤖 AI Assistant Available</h4>
+      <p>Get instant help with registrations and IP queries.</p>
+      <button class="ad-btn" onclick="toggleAI()">Chat Now</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ REAL OUTCOMES SHOWCASE ============ -->
+<section class="outcomes-section" id="outcomes">
+  <div class="outcomes-header">
+    <h2>📊 Real Outcomes Showcase</h2>
+    <p>Actual registered outcomes with international standard unique IDs</p>
+  </div>
+  
+  <div class="outcomes-grid">
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00147</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>Neuro Functional Protocol v2.1</h3>
+      <p>Breakthrough stroke rehabilitation protocol combining NDT, PNF, and AI monitoring for accelerated motor recovery.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Jan 2026</span>
+        <span>👤 Dr. [Your Name]</span>
+        <span>⚖️ IP Protected</span>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00146</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>AI-Assisted Neuroplasticity Mapping</h3>
+      <p>PhD thesis on using artificial intelligence to map and enhance neuroplasticity in post-stroke patients.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Dec 2025</span>
+        <span>👤 Dr. Priya Sharma</span>
+        <span>©️ Copyright</span>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00145</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>Parkinson's Assessment Tool</h3>
+      <p>Proprietary assessment tool for tracking Parkinson's disease progression with 95% accuracy rate.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Dec 2025</span>
+        <span>👤 Dr. Anil Mehta</span>
+        <span>⚖️ Patent Filed</span>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00144</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>Spinal Cord Injury Recovery Framework</h3>
+      <p>Comprehensive framework for spinal cord injury rehabilitation with measurable outcome metrics.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Nov 2025</span>
+        <span>👤 Dr. Rajesh Kumar</span>
+        <span>⚖️ IP Protected</span>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00143</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>Pediatric Neuro Development Scale</h3>
+      <p>Standardized scale for assessing neurological development in children with cerebral palsy.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Nov 2025</span>
+        <span>👤 Dr. Meera Patel</span>
+        <span>©️ Copyright</span>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-card-header">
+        <div class="outcome-card-id">OR-2026-00142</div>
+        <div class="outcome-card-status">✓ Verified</div>
+      </div>
+      <h3>Vertigo Rehabilitation Protocol</h3>
+      <p>Evidence-based protocol for vestibular rehabilitation with 92% success rate in chronic vertigo cases.</p>
+      <div class="outcome-card-meta">
+        <span>📅 Oct 2025</span>
+        <span>👤 Dr. Vikram Singh</span>
+        <span>⚖️ IP Protected</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI ASSISTANT ============ -->
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">🤖</button>
+
+<div class="ai-chat" id="aiChat">
+  <div class="ai-header">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-info">
+      <div class="ai-name">Registry AI Assistant</div>
+      <div class="ai-status">Online • Ready to help</div>
+    </div>
+    <button class="ai-close" onclick="toggleAI()">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-message bot">
+      👋 Hello! I'm your AI Assistant. How can I help you today?
+    </div>
+  </div>
+  <div class="ai-quick-actions">
+    <button class="ai-quick-btn" onclick="askAI('How to register?')">📝 Register</button>
+    <button class="ai-quick-btn" onclick="askAI('IP protection')">⚖️ IP</button>
+    <button class="ai-quick-btn" onclick="askAI('Copyright')">©️ Copyright</button>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" class="ai-input" id="aiInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter')sendMessage()">
+    <button class="ai-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Success Stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">IP Registration</a></li>
+          <li><a href="#">Copyright Protection</a></li>
+          <li><a href="#">Outcome Registry</a></li>
+          <li><a href="#">Legal Consultation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Access</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Partnerships</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://x.com/yourhandle" target="_blank">𝕏</a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank">in</a>
+          <a href="https://facebook.com/yourpage" target="_blank">f</a>
+          <a href="https://instagram.com/yourhandle" target="_blank">📷</a>
+          <a href="https://wa.me/919460478368" target="_blank">💬</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Outcome Registry. All rights reserved. | International Standard Unique IDs | DPDP Compliant | GDPR Aligned</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ AI ASSISTANT ============
+function toggleAI() {
+  const chat = document.getElementById('aiChat');
+  const fab = document.getElementById('aiFab');
+  chat.classList.toggle('active');
+  fab.classList.toggle('active');
+}
+
+function askAI(question) {
+  document.getElementById('aiInput').value = question;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById('aiInput');
+  const messages = document.getElementById('aiMessages');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  const userMsg = document.createElement('div');
+  userMsg.className = 'ai-message user';
+  userMsg.textContent = text;
+  messages.appendChild(userMsg);
+  input.value = '';
+  
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'ai-message bot';
+    botMsg.textContent = 'Thanks for your question! I can help with registrations, IP protection, and copyright. Please visit our registration form or contact us at +91 94604 78368.';
+    messages.appendChild(botMsg);
+    messages.scrollTop = messages.scrollHeight;
+  }, 800);
+}
+
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
